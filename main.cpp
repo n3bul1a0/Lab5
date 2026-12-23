@@ -17,7 +17,7 @@ static int is_safe_matrix(char **board, int K, int r, int c)
         if (board[i][j]) return 0;
     for (int i = r - 1, j = c + 1; i >= 0 && j < K; i--, j++)
         if (board[i][j]) return 0;
-    return 0;
+    return 1;
 }
 
 static void place_matrix(char **board, int K, int r, long *count, int print)
@@ -51,4 +51,19 @@ long solve_matrix(int K, int print)
     for (int i = 0; i < K; i++) free(board[i]);
     free(board);
     return count;
+}
+
+int main()
+{
+    int k;
+    int print = 1;
+
+    printf("K = ");
+    if (scanf("%d", &k) != 1) return 0;
+    if (k < 1) { printf("K <= 1\n"); return 0; }
+
+    printf("Sposob 1\n");
+    long ch = solve_matrix(k, print);
+    printf("Kolichestvo rasstanovok: %ld\n", ch);
+    return 0;
 }
