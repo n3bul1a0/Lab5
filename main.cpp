@@ -34,7 +34,7 @@ long solve(int k, int print)
     return ch;
 }
 
-int main(void)
+int main()
 {
     int k;
     int print = 1;
